@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075cba">
+<title>প্রজেক্ট জীবন</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:#f3f6fb;color:#17243a}
+header{background:linear-gradient(135deg,#075cba,#063b83);color:#fff;padding:27px 18px;text-align:center}
+header h1{margin:0;font-size:28px}
+header p{margin:9px 0 0;font-size:14px}
+.container{max-width:850px;margin:auto;padding:18px}
+.status{background:#e4f7eb;color:#14743c;padding:12px;border-radius:12px;margin-bottom:15px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#fff;border-radius:15px;padding:18px 12px;border:1px solid #e4eaf2;box-shadow:0 3px 10px #00000008;cursor:pointer;text-align:center}
+.card:active{transform:scale(.98)}
+.emoji{font-size:30px}
+.card h3{font-size:15px;margin:9px 0 5px}
+.card p{font-size:12px;color:#65738a;margin:0}
+.panel{display:none;background:#fff;margin-top:18px;padding:18px;border-radius:15px;box-shadow:0 3px 12px #0000000c}
+.panel.active{display:block}
+h2{font-size:20px;margin-top:0;color:#0755a5}
+input,textarea,button{font:inherit}
+input,textarea{width:100%;padding:12px;border:1px solid #ccd6e3;border-radius:9px;margin:7px 0 12px}
+textarea{min-height:100px;resize:vertical}
+button{border:0;border-radius:9px;padding:11px 16px;background:#075cba;color:#fff;cursor:pointer}
+.secondary{background:#e8eff9;color:#0755a5}
+.item{background:#f2f6fc;padding:12px;border-radius:9px;margin:8px 0;display:flex;justify-content:space-between;gap:8px;align-items:center;overflow-wrap:anywhere}
+.small{font-size:12px;color:#718096}
+.back{margin-bottom:15px}
+footer{text-align:center;padding:25px;color:#748197;font-size:12px}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>🤝 প্রজেক্ট জীবন</h1>
+<p>মানুষের জীবনে সহায়তার জন্য</p>
+</header>
+<div class="container">
+<div class="status">🟢 প্রজেক্ট জীবন — আপনাকে স্বাগতম</div>
+<div class="grid">
+<div class="card" onclick="show('ai')"><div class="emoji">🤖</div><h3>AI Assistant</h3><p>বাংলায় প্রশ্ন ও নির্দেশনা</p></div>
+<div class="card" onclick="show('scan')"><div class="emoji">📄</div><h3>Document Scanner</h3><p>ছবি থেকে লেখা বের করা</p></div>
+<div class="card" onclick="show('reminder')"><div class="emoji">⏰</div><h3>Smart Reminder</h3><p>কাজ ও তারিখ মনে রাখা</p></div>
+<div class="card" onclick="show('info')"><div class="emoji">👤</div><h3>Personal Information</h3><p>নিজের তথ্য সাজিয়ে রাখা</p></div>
+<div class="card" onclick="show('planner')"><div class="emoji">📋</div><h3>Action Planner</h3><p>করণীয় কাজের পরিকল্পনা</p></div>
+</div>
+
+<section class="panel" id="ai">
+<button class="secondary back" onclick="home()">← ফিরে যান</button>
+<h2>🤖 AI Assistant</h2>
+<p class="small">এটি প্রাথমিক ডেমো। প্রকৃত AI উত্তর পেতে নিরাপদ সার্ভার/API সংযোগ প্রয়োজন।</p>
+<textarea id="question" placeholder="তোমার প্রশ্ন এখানে লেখো..."></textarea>
+<button onclick="askAI()">জমা দিন</button>
+<div id="answer" class="item">এখানে বার্তা দেখা যাবে।</div>
+</section>
+
+<section class="panel" id="scan">
+<button class="secondary back" onclick="home()">← ফিরে যান</button>
+<h2>📄 Document Scanner</h2>
+<p>কাগজের পরিষ্কার ছবি নির্বাচন করো।</p>
+<input type="file" id="photo" accept="image/*" capture="environment">
+<button onclick="scanDocument()">লেখা বের করো</button>
+<p id="scanStatus" class="small"></p>
+<textarea id="scanResult" placeholder="ছবি থেকে পাওয়া লেখা এখানে থাকবে..."></textarea>
+</section>
+
+<section class="panel" id="reminder">
+<button class="secondary back" onclick="home()">← ফিরে যান</button>
+<h2>⏰ Smart Reminder</h2>
+<input id="remindText" placeholder="কী মনে রাখতে হবে?">
+<input id="remindDate" type="datetime-local">
+<button onclick="addReminder()">রিমাইন্ডার যোগ করো</button>
+<div id="reminderList"></div>
+</section>
+
+<section class="panel" id="info">
+<button class="secondary back" onclick="home()">← ফিরে যান</button>
+<h2>👤 Personal Information</h2>
+<p class="small">এই ডেমোতে তথ্য শুধু এই ব্রাউজারেই থাকে। গোপন বা সংবেদনশীল তথ্য লিখবে না।</p>
+<input id="personName" placeholder="নাম">
+<input id="personPhone" placeholder="ফোন নম্বর (ঐচ্ছিক)">
+<textarea id="personNote" placeholder="সাধারণ প্রয়োজনীয় তথ্য"></textarea>
+<button onclick="saveInfo()">তথ্য সংরক্ষণ করো</button>
+<p id="infoStatus" class="small"></p>
+</section>
+
+<section class="panel" id="planner">
+<button class="secondary back" onclick="home()">← ফিরে যান</button>
+<h2>📋 Action Planner</h2>
+<input id="task" placeholder="কী কাজ করতে হবে?">
+<button onclick="addTask()">কাজ যোগ করো</button>
+<div id="taskList"></div>
+</section>
+</div>
+<footer>© 2026 প্রজেক্ট জীবন | জীবনের প্রতিটি ধাপে সহায়তা</footer>
+
+<script>
+function show(id){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ if(id==='reminder')renderReminders();
+ if(id==='planner')renderTasks();
+}
+function home(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));}
+function askAI(){
+ const q=document.getElementById('question').value.trim();
+ document.getElementById('answer').textContent=q
+ ? 'তোমার প্রশ্ন গ্রহণ করা হয়েছে। প্রকৃত AI উত্তর পেতে নিরাপদ AI API সংযোগ করতে হবে।'
+ : 'প্রথমে প্রশ্ন লিখুন।';
+}
+async function scanDocument(){
+ const file=document.getElementById('photo').files[0], status=document.getElementById('scanStatus');
+ if(!file){status.textContent='প্রথমে ছবি নির্বাচন করুন।';return;}
+ status.textContent='OCR লাইব্রেরি লোড হচ্ছে...';
+ try{
+  if(!window.Tesseract){
+   const s=document.createElement('script');
+   s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+   document.head.appendChild(s);
+   await new Promise((resolve,reject)=>{s.onload=resolve;s.onerror=reject;});
+  }
+  status.textContent='ছবি পড়া হচ্ছে...';
+  const result=await Tesseract.recognize(file,'ben+eng');
+  document.getElementById('scanResult').value=result.data.text;
+  status.textContent='কাজ সম্পন্ন হয়েছে।';
+ }catch(e){status.textContent='লেখা পড়া যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';}
+}
+function getData(key){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return []}}
+function setData(key,data){localStorage.setItem(key,JSON.stringify(data));}
+function addReminder(){
+ const text=document.getElementById('remindText').value.trim(),date=document.getElementById('remindDate').value;
+ if(!text||!date){alert('কাজ ও তারিখ লিখুন।');return;}
+ const data=getData('project_jibon_reminders');data.push({text,date});setData('project_jibon_reminders',data);
+ document.getElementById('remindText').value='';renderReminders();
+}
+function renderReminders(){
+ const list=document.getElementById('reminderList');list.innerHTML='';
+ getData('project_jibon_reminders').forEach((r,i)=>{
+  const d=document.createElement('div');d.className='item';
+  const span=document.createElement('span');span.textContent=r.text+' — '+new Date(r.date).toLocaleString();
+  const b=document.createElement('button');b.textContent='মুছুন';
+  b.onclick=()=>{const data=getData('project_jibon_reminders');data.splice(i,1);setData('project_jibon_reminders',data);renderReminders();};
+  d.append(span,b);list.append(d);
+ });
+}
+function saveInfo(){
+ const data={name:document.getElementById('personName').value,phone:document.getElementById('personPhone').value,note:document.getElementById('personNote').value};
+ localStorage.setItem('project_jibon_personal_info',JSON.stringify(data));
+ document.getElementById('infoStatus').textContent='তথ্য এই ব্রাউজারে সংরক্ষিত হয়েছে।';
+}
+const saved=JSON.parse(localStorage.getItem('project_jibon_personal_info')||'null');
+if(saved){document.getElementById('personName').value=saved.name||'';document.getElementById('personPhone').value=saved.phone||'';document.getElementById('personNote').value=saved.note||'';}
+function addTask(){
+ const t=document.getElementById('task').value.trim();if(!t)return;
+ const data=getData('project_jibon_tasks');data.push({text:t,done:false});setData('project_jibon_tasks',data);
+ document.getElementById('task').value='';renderTasks();
+}
+function renderTasks(){
+ const data=getData('project_jibon_tasks'),list=document.getElementById('taskList');list.innerHTML='';
+ data.forEach((t,i)=>{
+  const d=document.createElement('div');d.className='item';
+  const label=document.createElement('label'),check=document.createElement('input');
+  check.type='checkbox';check.checked=t.done;check.style.width='auto';
+  check.onchange=()=>{data[i].done=check.checked;setData('project_jibon_tasks',data);};
+  label.append(check,document.createTextNode(' '+t.text));
+  const b=document.createElement('button');b.textContent='মুছুন';
+  b.onclick=()=>{data.splice(i,1);setData('project_jibon_tasks',data);renderTasks();};
+  d.append(label,b);list.append(d);
+ });
+}
+</script>
+</body>
+</html>
